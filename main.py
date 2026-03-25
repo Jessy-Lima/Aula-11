@@ -85,5 +85,16 @@ Session = sessionmaker(bind=engine)
 #         session.rollback()
 #         print(f"Ocorreu um erro {erro}")
 
+#Função para listar os funcionarios
+def listar_funcionarios():
+    #Como abrir uma sessão com o banco?
+    with Session() as session:
+        try:
+            #Buscar todos os funcionarios dos departamentos.
+            funcionarios = session.query(Funcionario).all()
+            print(funcionarios)
+        except Exception as erro:
+            session.rollback()
+            print(f"Ocorreu um erro{erro}")
 
-        
+listar_funcionarios()
